@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Big Rig Quest</title>
+<meta name="claude:search" content="A playful CDL Class A study game covering all 13 chapters of the commercial driver license manual, from air brakes and combination vehicles to hazmat, tankers, school bus and the skills tests. Pick chapters, answer one question at a time, and the game gets harder or easier as you go, brings back missed questions, and shows a pit-stop score report. Includes a study book of every rule. Like a trivia quiz game with a cartoon truck and a road map of levels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sun:#ffc21a;--sun2:#ffd95c;--road:#262a31;--red:#ff4d2e;--sky:#8fd3ff;--go:#1fa85a;--bg:light-dark(#fff8e6,#15171c);--card:light-dark(#ffffff,#22262e);--ink:light-dark(#1d1f24,#f3f1ea);--soft:light-dark(#5d6068,#b4b7bf);--line:light-dark(#efe3c2,#343944)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:max(16px,4vw)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#hero{background:var(--sun);color:#1d1f24;padding-block:20px 0;overflow:hidden}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:end}
+#hero h1{font-size:clamp(38px,7vw,60px);font-weight:700}
+#hero p{margin:10px 0 18px;font-weight:700;max-width:30ch}
+#truck{width:100%;height:auto;display:block}
+.bob{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.puff{animation:puff 2.4s ease-out infinite}
+@keyframes puff{from{opacity:.9;transform:translate(0,0)}to{opacity:0;transform:translate(-30px,-26px)}}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:18px}
+nav.tabs a{background:#1d1f24;color:#fff;text-decoration:none;border-radius:999px;padding:10px 18px;font-weight:800;min-height:44px;display:inline-flex;align-items:center}
+nav.tabs a.on{background:#fff;color:#1d1f24}
+@media(max-width:640px){#hero .wrap{grid-template-columns:1fr}#hero p{margin-bottom:6px}}
+</style>
+<header id="hero">
+  <div class="wrap">
+    <div>
+      <h1>Big Rig Quest</h1>
+      <p>Class A CDL training game. All 13 chapters, every endorsement.</p>
+      <nav class="tabs" aria-label="Views">
+        <a href="#home" id="t-home">Garage</a>
+        <a href="#play" id="t-play">Drive</a>
+        <a href="#book" id="t-book">Study book</a>
+      </nav>
+    </div>
+    <svg id="truck" viewBox="0 0 520 230" role="img" aria-label="Cartoon tractor-trailer driving on a road">
+      <defs>
+        <symbol id="rig" viewBox="0 0 520 230">
+          <g class="bob">
+            <rect x="18" y="36" width="304" height="126" rx="14" fill="#fff"/>
+            <rect x="18" y="132" width="304" height="30" rx="0" fill="#e9e4d6"/>
+            <rect x="18" y="98" width="304" height="14" fill="#ff4d2e"/>
+            <rect x="18" y="116" width="304" height="5" fill="#1d1f24"/>
+            <rect x="320" y="146" width="16" height="10" fill="#1d1f24"/>
+            <rect x="338" y="40" width="9" height="46" rx="3" fill="#9aa0a8"/>
+            <path d="M336 86 h66 q14 0 18 14 l8 24 h28 q14 0 14 14 v26 h-134z" fill="#ff4d2e"/>
+            <path d="M336 86 h66 q14 0 18 14 l2 8 h-86z" fill="#e03a1e"/>
+            <rect x="350" y="96" width="56" height="36" rx="7" fill="#8fd3ff"/>
+            <path d="M356 100 l14 0 -10 26 h-6z" fill="#d7f0ff"/>
+            <rect x="436" y="140" width="34" height="14" rx="4" fill="#ffe680"/>
+            <rect x="460" y="156" width="12" height="10" fill="#1d1f24"/>
+            <circle cx="453" cy="128" r="5" fill="#1d1f24"/>
+            <path d="M440 150 q12 8 26 0" stroke="#1d1f24" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </g>
+          <g fill="#1b1d22">
+            <circle cx="70" cy="168" r="23"/><circle cx="122" cy="168" r="23"/>
+            <circle cx="370" cy="168" r="23"/><circle cx="436" cy="168" r="23"/>
+          </g>
+          <g fill="#cfd3d9">
+            <circle cx="70" cy="168" r="9"/><circle cx="122" cy="168" r="9"/>
+            <circle cx="370" cy="168" r="9"/><circle cx="436" cy="168" r="9"/>
+          </g>
+        </symbol>
+      </defs>
+      <circle cx="470" cy="40" r="26" fill="#fff3c2"/>
+      <ellipse cx="130" cy="20" rx="44" ry="12" fill="#fff" opacity=".75"/>
+      <circle class="puff" cx="340" cy="30" r="9" fill="#fff" opacity=".8"/>
+      <rect x="0" y="188" width="520" height="42" fill="#262a31"/>
+      <g fill="#ffc21a"><rect x="10" y="206" width="60" height="6" rx="3"/><rect x="130" y="206" width="60" height="6" rx="3"/><rect x="250" y="206" width="60" height="6" rx="3"/><rect x="370" y="206" width="60" height="6" rx="3"/><rect x="490" y="206" width="60" height="6" rx="3"/></g>
+      <use href="#rig" x="0" y="0" width="520" height="230"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+main{padding-block:24px 48px}
+.card{background:var(--card);border-radius:22px;padding:20px;border:2px solid var(--line)}
+h2{font-size:clamp(28px,4.5vw,38px);font-weight:600;margin-bottom:12px}
+h3{font-size:22px;font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:16px;padding:12px 20px;min-height:48px;font-weight:800;background:var(--road);color:#fff}
+.btn.go{background:var(--go);font-size:20px;padding:14px 28px;box-shadow:0 5px 0 #127a3f}
+.btn.go:active{transform:translateY(3px);box-shadow:0 2px 0 #127a3f}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.muted{color:var(--soft)}
+.small{font-size:14px}
+</style>
+<main class="wrap">
+
+<style>
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 22px}
+.modes button{border:3px solid var(--line);background:var(--card);border-radius:18px;padding:12px;text-align:left;min-height:84px}
+.modes button b{display:block;font-family:Fredoka,sans-serif;font-size:20px;font-weight:600}
+.modes button span{font-size:14px;color:var(--soft)}
+.modes button.on{border-color:var(--red);background:light-dark(#fff1ec,#3a2420)}
+@media(max-width:700px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.road{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin:10px 0 22px}
+.stop{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:center;text-align:left;border:3px solid var(--line);background:var(--card);border-radius:18px;padding:10px 12px;min-height:72px}
+.stop .num{width:44px;height:44px;border-radius:50%;background:var(--road);color:#fff;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:20px}
+.stop.on{border-color:var(--go)}
+.stop.on .num{background:var(--go)}
+.stop.badge .num{background:var(--sun);color:#1d1f24;box-shadow:0 0 0 3px #1d1f24 inset}
+.stop b{display:block;font-weight:800;line-height:1.2}
+.meter{height:8px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--go);border-radius:9px}
+.lifestats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.lifestats div{background:var(--road);color:#fff;border-radius:18px;padding:12px 14px}
+.lifestats b{display:block;font-family:Fredoka,sans-serif;font-size:30px;line-height:1.1;color:var(--sun)}
+.lifestats span{font-size:14px}
+@media(max-width:600px){.lifestats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="v-home">
+  <div class="lifestats" id="life"></div>
+  <h2>Pick your mode</h2>
+  <div class="modes" id="modes">
+    <button data-m="custom"><b>Custom</b><span>You choose the chapters</span></button>
+    <button data-m="full"><b>Full</b><span>Everything mixed</span></button>
+    <button data-m="focus"><b>Focus</b><span>One chapter only</span></button>
+    <button data-m="weak"><b>Weak spots</b><span>Your misses, on repeat</span></button>
+  </div>
+  <div class="row" style="justify-content:space-between">
+    <h2 id="roadtitle" style="margin:0">Choose your stops</h2>
+    <div class="row" id="pickbtns">
+      <button class="btn ghost" id="all">All</button>
+      <button class="btn ghost" id="none">None</button>
+    </div>
+  </div>
+  <p class="muted small" id="roadhint">Tap stops to add or remove them. A gold stop means you earned that chapter's badge.</p>
+  <div class="road" id="road"></div>
+  <div class="row">
+    <button class="btn go" id="start">Start driving</button>
+    <button class="btn ghost" id="reset">Reset progress</button>
+  </div>
+  <p class="muted small" id="resetq" hidden>Erase all scores and badges? <button class="btn" id="reset2">Yes, erase</button> <button class="btn ghost" id="reset3">Keep them</button></p>
+</section>
+
+<style>
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.strip div{background:var(--road);color:#fff;border-radius:16px;padding:8px 12px;text-align:center}
+.strip b{display:block;font-family:Fredoka,sans-serif;font-size:26px;color:var(--sun);line-height:1.1}
+.strip span{font-size:13px}
+#qcard{position:relative}
+.tag{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px;background:var(--sun);color:#1d1f24}
+.tag.boss{background:var(--red);color:#fff}
+.tag.back{background:var(--sky);color:#1d1f24}
+.gears{letter-spacing:2px}
+#qtext{font-family:Fredoka,sans-serif;font-weight:500;font-size:clamp(22px,3.6vw,28px);line-height:1.25;margin:14px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:3px solid var(--line);background:var(--card);border-radius:16px;padding:10px 12px;min-height:56px;font-weight:700}
+.opt .l{width:36px;height:36px;border-radius:50%;background:var(--road);color:#fff;display:grid;place-items:center;font-family:Fredoka,sans-serif}
+.opt:hover:not(:disabled){border-color:var(--sun)}
+.opt.ok{border-color:var(--go);background:light-dark(#e6f7ec,#173322)}
+.opt.ok .l{background:var(--go)}
+.opt.bad{border-color:var(--red);background:light-dark(#ffe9e4,#3a1f1a)}
+.opt.bad .l{background:var(--red)}
+.opt:disabled{cursor:default}
+#lostbox{margin-top:12px;border-radius:16px;padding:12px 14px;background:light-dark(#eaf6ff,#1b2a36)}
+#fb{margin-top:16px;border-radius:18px;padding:14px 16px}
+#fb.good{background:light-dark(#e6f7ec,#173322)}
+#fb.miss{background:light-dark(#fff1ec,#3a2420)}
+#fb h3{margin-bottom:6px}
+#fb p{margin:6px 0}
+.rule{display:inline-block;background:var(--sun);color:#1d1f24;border-radius:10px;padding:2px 10px;font-weight:800}
+#report{margin-top:16px;background:var(--road);color:#fff;border-radius:22px;padding:18px}
+#report h3{color:var(--sun);margin-bottom:10px}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rgrid div b{display:block;font-family:Fredoka,sans-serif;font-size:24px;color:#fff}
+.rgrid div span{font-size:13px;color:#c9ccd2}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips i{font-style:normal;border-radius:999px;padding:3px 10px;font-size:14px;font-weight:800}
+.chips.w i{background:var(--red);color:#fff}
+.chips.s i{background:var(--go);color:#fff}
+@media(max-width:600px){.rgrid,.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.buddy{display:grid;grid-template-columns:80px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:12px}
+.buddy svg{width:80px;height:auto}
+.bubble{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 12px;font-weight:800}
+</style>
+<section id="v-play" hidden>
+  <div class="strip" id="strip"></div>
+  <div class="buddy"><svg viewBox="0 0 520 230" aria-hidden="true"><use href="#rig"/></svg><div class="bubble" id="say">Honk honk! Let's roll.</div></div>
+  <div class="card" id="qcard">
+    <div class="row"><span class="tag" id="qch"></span><span class="tag" id="qlvl"></span><span class="tag boss" id="qboss" hidden>Boss round · double points</span><span class="tag back" id="qback" hidden>Comeback question</span></div>
+    <p id="qtext"></p>
+    <div class="opts" id="opts"></div>
+    <div id="lostbox" hidden></div>
+    <div class="row" style="margin-top:12px" id="lostrow"><button class="btn ghost" id="lost">I'm lost, break it down</button></div>
+    <div id="fb" hidden></div>
+  </div>
+  <div id="report" hidden></div>
+  <div class="row" style="margin-top:16px">
+    <button class="btn go" id="next" hidden>Next question</button>
+    <button class="btn ghost" id="endrun">Park the truck</button>
+  </div>
+</section>
+
+<style>
+#search{width:100%;font:inherit;font-size:16px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;margin-bottom:14px}
+details.chap{background:var(--card);border:2px solid var(--line);border-radius:18px;margin-bottom:10px}
+details.chap summary{padding:14px 16px;font-family:Fredoka,sans-serif;font-size:21px;font-weight:600;cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;min-height:56px}
+details.chap summary::-webkit-details-marker{display:none}
+details.chap summary .num{width:36px;height:36px;flex:none;border-radius:50%;background:var(--sun);color:#1d1f24;display:grid;place-items:center;font-size:18px}
+details.chap ul{margin:0;padding:0 16px 14px 16px;list-style:none}
+details.chap li{padding:10px 0;border-top:2px dashed var(--line)}
+details.chap li b{display:block}
+details.chap li span{color:var(--soft);font-size:15px}
+.train{margin:0 16px 16px}
+</style>
+<section id="v-book" hidden>
+  <h2>Study book</h2>
+  <p class="muted">Every rule in the game, chapter by chapter. Gold lines are the shortcuts to memorize.</p>
+  <input id="search" type="search" placeholder="Search rules, like 'triangles' or '60 psi'" aria-label="Search the study book">
+  <div id="book"></div>
+</section>
+
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CH=[[1,"Introduction"],[2,"Driving Safely"],[3,"Cargo"],[4,"Passengers"],[5,"Air Brakes"],[6,"Combination Vehicles"],[7,"Doubles & Triples"],[8,"Tank Vehicles"],[9,"Hazardous Materials"],[10,"School Bus"],[11,"Vehicle Inspection"],[12,"Basic Control Skills"],[13,"On-Road Driving"]];
+const chName=n=>CH[n-1][1];
+const QS=[];
+const Q=(c,l,k,q,a,w,y,r)=>QS.push({id:QS.length,c,l,k,q,a,w,y,r});
+
+// 1 Introduction
+Q(1,1,"classA","Which license do you need for a tractor-trailer over 26,000 lbs total when the trailer is over 10,000 lbs?","Class A",["Class B","Class C"],"Class A covers combinations: 26,001+ lbs total with a towed unit over 10,000 lbs. Class B is a heavy single truck.","Big combo + heavy trailer = Class A.");
+Q(1,2,"classA","A single straight truck weighing 30,000 lbs towing a 5,000 lb trailer needs:","Class B",["Class A","Class C"],"The trailer is 10,000 lbs or less, so it's Class B. Over 10,000 lbs would make it Class A.","Big combo + heavy trailer = Class A.");
+Q(1,1,"bac","What is the alcohol limit (BAC) for a CMV driver?","0.04%",["0.08%","0.02%","0.10%"],"Commercial drivers are held to 0.04%, half the limit for cars.","CDL = .04. Car = .08.");
+Q(1,2,"bac24","You have a little alcohol in your system, but under 0.04%. What happens?","You're put out of service for 24 hours",["Nothing, you're under the limit","You lose your CDL for 1 year","You get a warning"],"Any detectable alcohol takes you off duty for 24 hours.","Any alcohol = parked 24 hours.");
+Q(1,1,"majors","Which is a major disqualifying offense?","Leaving the scene of a crash",["Following too closely","Jaywalking","An improper lane change"],"Majors: DUI, refusing an alcohol test, leaving the scene, a felony using a CMV, driving while disqualified.","Majors = DUI, refuse test, hit-and-run, felony.");
+Q(1,2,"majors","Which of these is a MAJOR offense, not just a serious violation?","Refusing an alcohol test",["Speeding 15 mph over","Texting while driving","Following too closely"],"Refusing a test is treated like a DUI. Speeding, texting and tailgating are serious violations.","Majors = DUI, refuse test, hit-and-run, felony.");
+Q(1,2,"penalty","First major offense in a regular CMV (no hazmat). You lose your CDL for at least:","1 year",["60 days","120 days","Lifetime"],"First major = 1 year. With placarded hazmat = 3 years. A second major = lifetime.","1 year → 3 with hazmat → lifetime on the 2nd.");
+Q(1,2,"penalty","First major offense while hauling placarded hazmat. Minimum loss of CDL?","3 years",["1 year","6 months","Lifetime"],"Hazmat bumps the first-offense penalty from 1 year to 3 years.","1 year → 3 with hazmat → lifetime on the 2nd.");
+Q(1,3,"penalty","A second major offense means:","Lifetime disqualification",["2 years","3 years","5 years"],"A second major conviction is a lifetime loss of your CDL.","1 year → 3 with hazmat → lifetime on the 2nd.");
+Q(1,2,"serious","Which is a serious traffic violation?","Speeding 15 mph or more over the limit",["Leaving the scene of a crash","Refusing an alcohol test","Using a CMV in a felony"],"Serious: speeding 15+ over, reckless driving, improper lane change, following too closely, texting or a hand-held phone.","15+ over = serious.");
+Q(1,3,"serious","Two serious traffic violations within 3 years means you lose your CDL for at least:","60 days",["120 days","1 year","30 days"],"2 serious violations in 3 years = 60 days. 3 in 3 years = 120 days.","2 serious = 60 days, 3 = 120.");
+Q(1,3,"serious","Three serious traffic violations within 3 years means at least:","120 days",["60 days","1 year","Lifetime"],"3 serious in 3 years = 120 days off.","2 serious = 60 days, 3 = 120.");
+Q(1,3,"rrviol","First railroad crossing violation in a CMV costs at least:","60 days",["A fine only","1 year","120 days"],"Rail crossing violations: 60 days first, 120 days second, 1 year third (within 3 years).","Rails: 60 → 120 → 1 year.");
+Q(1,1,"onelic","How many commercial licenses may you hold at once?","One",["Two, from different states","One per class","As many as you need"],"More than one license is illegal.","One driver, one license.");
+Q(1,2,"notify","You get a ticket in your personal car. You must tell your employer within:","30 days",["10 days","2 business days","1 year"],"Report any traffic conviction (except parking) within 30 days, in any vehicle.","Ticket = tell your boss in 30 days.");
+Q(1,3,"notify2","Your license is suspended. You must tell your employer by:","The end of the next business day",["30 days","10 days","Your next review"],"Suspensions, revocations and disqualifications are reported by the end of the next business day.","Lose it = tell your boss next business day.");
+Q(1,1,"age","Minimum age to drive a CMV across state lines:","21",["18","19","25"],"Interstate driving needs age 21. Some states allow 18 inside the state only.","Cross state lines = 21.");
+Q(1,1,"med","What proves you're physically qualified to drive?","A medical examiner's certificate",["A Social Security card","Your logbook","Your registration"],"You pass a DOT physical and carry the medical card. It's good for up to 24 months.","DOT physical = med card, up to 2 years.");
+Q(1,1,"med","You may not drive a CMV unless you're physically qualified and carry a medical examiner's certificate.","True",[],"No valid med card = no driving.","DOT physical = med card, up to 2 years.");
+Q(1,2,"endorse","Which endorsement letter is for tank vehicles?","N",["T","H","P"],"T doubles/triples, P passenger, N tank, H hazmat, X tank + hazmat, S school bus.","T-P-N-H-X-S.");
+Q(1,2,"endorse","Endorsement X means:","Tank plus hazardous materials",["Extra-wide loads","Doubles and triples","School bus"],"X combines N (tank) and H (hazmat).","T-P-N-H-X-S.");
+Q(1,3,"airrestrict","You take your skills test in a truck without air brakes. Result?","A restriction: you can't drive CMVs with air brakes",["Nothing changes","You must retest in 30 days","You can't get Class A"],"Test without air brakes = air brake restriction on your license.","No air on the test = no air on the license.");
+Q(1,2,"phone","Using a hand-held phone while driving a CMV is:","Banned, and a serious violation",["OK at red lights","OK under 25 mph","Only banned in school zones"],"No texting or hand-held calls, even stopped in traffic.","Phone in hand = violation.");
+Q(1,1,"exempt","Trucking is exempt from government regulations.","False",[],"Trucking is heavily regulated by the FMCSRs (federal rules) and state laws.","Trucking = regulated.");
+Q(1,1,"drug","CDL drivers are subject to drug and alcohol testing.","True",[],"Pre-employment, random, post-crash and reasonable-suspicion tests all apply.","CDL = drug and alcohol testing.");
+
+// 2 Driving Safely
+Q(2,2,"7step","In the 7-step pre-trip, what comes right after checking the engine compartment?","Start the engine and inspect inside the cab",["Do the walk-around","Check signal lights","Test the brakes"],"Order: overview, engine compartment, start engine + cab, engine off light check, walk-around, signal lights, brake check.","Look, Hood, Cab, Lights, Walk, Signals, Brakes.");
+Q(2,3,"7step","What is the LAST step of the 7-step pre-trip?","Start the engine and check the brakes",["Walk-around inspection","Check signal lights","Vehicle overview"],"You finish by making sure the brakes work before driving.","Look, Hood, Cab, Lights, Walk, Signals, Brakes.");
+Q(2,1,"tread","Minimum tread depth on front (steer) tires?","4/32 inch",["2/32 inch","1/32 inch","6/32 inch"],"Steer tires need 4/32 inch. All other tires need 2/32 inch.","Front 4/32, the rest 2/32.");
+Q(2,2,"tread","Which tire is NOT safe?","A steer tire with 3/32 inch tread",["A drive tire with 3/32 inch","A trailer tire with 2/32 inch","A steer tire with 5/32 inch"],"Steer tires must have at least 4/32 inch.","Front 4/32, the rest 2/32.");
+Q(2,1,"mixtires","Which is true about tires?","Don't mix radial and bias-ply tires on one vehicle",["Mismatched sizes are fine","2/32 inch is fine on steer tires","Recaps are fine on bus front wheels"],"Mixing tire types or sizes is a defect.","No mixing tire types or sizes.");
+Q(2,2,"mixtires","Tires of mismatched sizes should not be used together on the same vehicle.","True",[],"Mismatched sizes wear unevenly and are a defect.","No mixing tire types or sizes.");
+Q(2,1,"lug","Rust trails around lug nuts may mean:","The nuts are loose",["The wheel is new","Normal road salt","Low tire pressure"],"Rust streaks = nuts may be loose. A missing lug nut is never OK.","Rust trail = loose nut.");
+Q(2,2,"lug","A vehicle can be safely driven with one missing lug nut.","False",[],"Every lug nut must be there and tight.","Rust trail = loose nut.");
+Q(2,2,"steerplay","Too much steering wheel play is more than:","10 degrees (about 2 inches on a 20-inch wheel)",["30 degrees","5 inches","A quarter turn"],"More than 10 degrees of free play makes steering hard to control.","Steering play max = 10° / 2 inches.");
+Q(2,2,"leaf","One missing leaf in a leaf spring is:","Dangerous",["Fine if the rest look good","Only a problem on the steer axle","Only a problem when loaded"],"Missing or broken leaves can make the axle shift.","Missing leaf = dangerous.");
+Q(2,2,"shoes","Which is NOT true about brake checks?","Brake shoes should have brake fluid on them",["One missing leaf can be dangerous","A cracked drum should be replaced"],"Shoes must be free of oil, grease and brake fluid, and at least 1/4 inch thick.","Shoes: clean and 1/4 inch+.");
+Q(2,1,"equip","Required emergency equipment:","Fire extinguisher, spare fuses, and warning devices",["First aid kit, flares, jack","Chains, shovel, spare tire","Tow strap, jumper cables, flashlight"],"Spare fuses aren't needed if you have circuit breakers. Warning devices = 3 reflective triangles.","Fire, fuses, triangles.");
+Q(2,1,"look","How far ahead should you look while driving?","12 to 15 seconds",["5 to 8 seconds","18 to 21 seconds","3 seconds"],"12–15 seconds = about 1/4 mile on the highway, about 1 block in town.","12–15 sec = 1/4 mile / 1 block.");
+Q(2,2,"look","Looking 12–15 seconds ahead at highway speed is about:","1/4 mile",["1/2 mile","1 mile","1/8 mile"],"At highway speed, 12–15 seconds covers about a quarter mile.","12–15 sec = 1/4 mile / 1 block.");
+Q(2,2,"look","At lower city speeds, 12–15 seconds ahead is about:","One block",["Three blocks","Two blocks","1/4 mile"],"In town you're moving slower, so 12–15 seconds is about one block.","12–15 sec = 1/4 mile / 1 block.");
+Q(2,1,"look","While driving, how should you look ahead?","Back and forth, near and far",["Stare straight ahead","At the right side only","Ahead, checking mirrors every 60 seconds"],"Scan the whole scene and check mirrors often.","Scan near, far, mirrors.");
+Q(2,2,"follow","Your rig is 60 feet long and you're under 40 mph. Following distance?","6 seconds",["3 seconds","4 seconds","7 seconds"],"1 second for every 10 feet of length under 40 mph.","1 sec per 10 ft. Over 40 mph, add 1.");
+Q(2,3,"follow","Same 60-foot rig, now at 55 mph. Following distance?","7 seconds",["6 seconds","5 seconds","8 seconds"],"Over 40 mph add 1 second: 6 + 1 = 7.","1 sec per 10 ft. Over 40 mph, add 1.");
+Q(2,1,"stop55","Total stopping distance at 55 mph on dry pavement is about:","The length of a football field",["Twice your truck's length","Half a football field","1/4 mile"],"About 419 feet at 55 mph.","55 mph = a football field or more.");
+Q(2,2,"stopparts","Total stopping distance is:","Perception + reaction + braking distance",["Reaction + braking only","Braking distance only","Speed times weight"],"You need time to see it, time to react, and distance to brake.","See it + react + brake.");
+Q(2,3,"dbl","If you double your speed, braking distance becomes about:","4 times longer",["2 times longer","The same","3 times longer"],"Braking distance grows with the square of speed.","2× speed = 4× braking.");
+Q(2,2,"wet","On a wet road, cut your speed by about:","One-third",["One-half","10 mph","One-quarter"],"Wet: about 1/3. Packed snow: half or more. Ice: crawl and stop when safe.","Wet 1/3, snow 1/2, ice crawl.");
+Q(2,3,"wet","On packed snow, reduce speed by:","Half or more",["One-third","10 mph","Nothing if you have chains"],"Snow is far slicker than rain.","Wet 1/3, snow 1/2, ice crawl.");
+Q(2,2,"hydro","Hydroplaning is more likely when:","Tire pressure is low or tread is worn",["You drive under 20 mph","The road is dry","Your trailer is loaded"],"It can start at 30 mph. If it happens, ease off the gas and push in the clutch.","Low air + bald tires + water = hydroplane.");
+Q(2,2,"hydro","Hydroplaning:","Is more likely if tire pressure is low",["Only happens with lots of water","Can't happen in a puddle"],"Even a thin layer of water can do it.","Low air + bald tires + water = hydroplane.");
+Q(2,2,"wetbrakes","Driving through heavy rain or standing water can make brakes wet. That can cause:","A trailer jackknife",["Your brakes to heat up","Hydroplaning","Nothing below 30 mph"],"Wet brakes can be weak, lock up, or pull to one side, which can jackknife the trailer. Dry them with light braking while driving slowly.","Wet brakes → jackknife risk. Dry with light braking.");
+Q(2,1,"skids","Most serious skids are caused by:","Driving too fast for conditions",["Winter weather","Bad loading","Turning too sharply"],"The road doesn't cause the skid. Speed does.","Skid = too fast for conditions.");
+Q(2,2,"spin","Drive wheels start to spin as you pull away. You should:","Take your foot off the accelerator",["Gently brake","Try a lower gear","Turn the wheel"],"A rear-wheel acceleration skid stops when you stop accelerating.","Spinning? Ease off the gas.");
+Q(2,2,"spin","How do you correct a rear-wheel acceleration skid?","Stop accelerating",["Apply more power","Downshift","Brake hard"],"Let the tires grip again.","Spinning? Ease off the gas.");
+Q(2,3,"brakeskid","Your rear wheels skid from braking. First step?","Release the brakes",["Brake harder","Turn opposite the skid","Downshift"],"Let the wheels roll, then turn quickly and countersteer.","Release, steer, countersteer.");
+Q(2,2,"frontskid","A straight truck in a front-wheel skid will:","Go straight ahead even if you turn the wheel",["Spin out","Turn normally","Slide sideways"],"Front wheels have no grip = no steering. Slow down and let traction come back.","Front skid = no steering.");
+Q(2,1,"swerve","In a traffic emergency, remember:","You can almost always turn to miss something faster than you can stop",["Stopping is always safest","Leaving the road is always riskier than hitting a car"],"Steering around a hazard usually beats stopping short.","Steer around beats stopping short.");
+Q(2,2,"swerve","When steering to avoid a crash:","Don't turn more than needed to clear the hazard",["Brake while turning","Steer with one hand"],"Braking or over-turning during a swerve can cause a skid or rollover.","Brake before, not during, the swerve.");
+Q(2,2,"leaveroad","If you must leave the road in an emergency:","Avoid braking until you're down to about 20 mph",["Get all wheels off the pavement","Avoid the shoulder"],"Keep one set of wheels on the pavement if you can.","Off-road: no brakes until 20.");
+Q(2,3,"leaveroad","You're on a clear shoulder at 40 mph after dodging a crash. How do you get back?","Stay on the shoulder until stopped, then return when safe",["Brake hard, then steer sharply back","Steer sharply back, then brake hard"],"Jerking back at speed can roll the truck.","Clear shoulder? Stop first, return later.");
+Q(2,2,"ctrl","Controlled braking:","Keeps the vehicle in a straight line while braking",["Is used while turning sharply","Locks the wheels briefly"],"Squeeze the brakes as hard as you can without locking the wheels.","Squeeze, don't lock.");
+Q(2,3,"stab","Stab braking should NOT be used on:","Vehicles with antilock brakes",["Dry roads","Speeds over 20 mph","Emergencies"],"ABS does the pumping for you. Just brake firmly.","ABS? No stab braking.");
+Q(2,2,"abs","What does ABS do?","Helps you keep steering control in a hard stop",["Always shortens stopping","Lets you drive faster","Stops all skids"],"ABS keeps wheels from locking. It may not stop you shorter. If ABS fails, normal brakes still work.","ABS = steering control, not shorter stops.");
+Q(2,3,"abs","Where is the trailer ABS malfunction lamp?","On the left side of the trailer",["On the rear doors","On the right side","Only in the cab"],"A yellow lamp on the left side (trailers built on or after March 1, 1998).","Trailer ABS light = yellow, left side.");
+Q(2,2,"blowout","A tire blows out at 50 mph with no one ahead. First move?","Stay off the brake until the vehicle slows down",["Begin light braking","Begin emergency braking"],"Hold the wheel firmly. Braking during a blowout can make you lose control.","Blowout: grip, coast, then brake gently.");
+Q(2,2,"hydfail","Hydraulic brake pedal goes to the floor. Which is true?","Pumping the pedal may build enough pressure to stop",["The parking brake won't work either","Shifting to neutral will slow you"],"Downshift, pump the pedal, use the parking brake (it's separate), find an escape route.","Downshift, pump, parking brake.");
+Q(2,1,"downgear","For a long, steep downhill grade you'll probably need:","A lower gear than you'd use to climb it",["The same gear you climbed with","A higher gear"],"Pick the gear before you start down. Never coast.","Downhill: low gear, chosen before you start.");
+Q(2,2,"downgear","When you downshift for a hill, do it:","Before you start down",["After you start down","Halfway down"],"Once you're speeding down, it's hard to get into a lower gear.","Downhill: low gear, chosen before you start.");
+Q(2,2,"curvesh","When you downshift for a curve, do it:","Before you enter the curve",["In the middle","After you start through it"],"Slow and shift before the curve so you can keep power through it.","Brake and shift before the curve.");
+Q(2,3,"snub","Your safe speed down a grade is 40 mph. How do you brake?","At 40, brake hard enough to slow to about 35, then release; repeat",["Light steady pressure the whole way","Brake at 45 down to 40","Fan the brakes quickly"],"Each brake use takes about 3 seconds. This keeps brakes cooler.","Hit safe speed → brake 5 under → release.");
+Q(2,2,"fade","Brake fade is mostly caused by:","Too much heat from heavy braking",["Cold weather","Low tire pressure","Wet roads"],"Heat makes drums expand and linings lose grip.","Hot brakes = fading brakes.");
+Q(2,2,"fade","Which statement about brakes is true?","The heavier or faster the vehicle, the more heat the brakes must absorb",["Drums cool quickly at high speed","Brake fade isn't caused by heat"],"More weight and speed = more energy turned into heat.","Hot brakes = fading brakes.");
+Q(2,1,"retarder","The purpose of a retarder is to:","Help slow the vehicle and reduce brake wear",["Add braking to the non-drive axles","Prevent skids"],"Retarders slow you through the engine or driveline.","Retarder saves brakes. Off on slick roads.");
+Q(2,3,"retarder","When should you turn off the retarder?","On wet, icy or snowy roads",["Going downhill","When empty","At night"],"It can make the drive wheels skid on slick roads.","Retarder saves brakes. Off on slick roads.");
+Q(2,1,"retarder","The retarder helps with braking going down long, steep grades.","True",[],"That's its main job: saving the service brakes.","Retarder saves brakes. Off on slick roads.");
+Q(2,1,"night","When driving at night you should:","Drive slow enough to stop within your headlight range",["Look at oncoming headlights briefly","Keep instrument lights bright"],"Don't overdrive your headlights.","Night: stop inside your lights.");
+Q(2,1,"dim","Dim your high beams within how many feet of an oncoming vehicle?","500 feet",["200 feet","300 feet","1,000 feet"],"Also use low beams when following within 500 feet.","500 ft = dim.");
+Q(2,2,"tri","Stopped on a two-lane, two-way road. Where do triangles go?","10 ft behind on the traffic side, 100 ft behind, and 100 ft ahead",["10, 100 and 200 ft behind","All three 100 ft behind"],"Divided or one-way road: 10, 100 and 200 ft behind.","Two-way: 10-100-100. Divided: 10-100-200.");
+Q(2,3,"tri","Stopped on a divided highway. Where do the triangles go?","10, 100 and 200 feet behind",["10 ft behind, 100 behind, 100 ahead","50, 100 and 500 feet behind"],"Traffic only comes from behind on a divided road.","Two-way: 10-100-100. Divided: 10-100-200.");
+Q(2,3,"tri","You stop just past a hill or curve. The rear triangle can go:","Up to 500 feet back",["Exactly 100 feet back","No more than 200 feet back"],"Put it where drivers can see it in time.","Hill or curve: up to 500 ft.");
+Q(2,2,"tritime","You must set out warning triangles:","Within 10 minutes of stopping",["Within 5 minutes","Within 30 minutes","Only at night"],"Turn on 4-way flashers right away, triangles within 10 minutes.","Triangles in 10 minutes.");
+Q(2,1,"trihold","When setting out triangles, you should:","Hold them between yourself and oncoming traffic",["Keep them out of sight","Turn off your flashers"],"Drivers see the triangle before they see you.","Triangle = your shield.");
+Q(2,1,"tailgate","Someone is tailgating you. You should:","Increase your following distance",["Flash your brake lights","Signal them to pass"],"More space ahead means you can stop gently so they don't hit you.","Tailgater? Add space ahead.");
+Q(2,1,"fatigue","Which is true about staying alert?","Sleep is the only thing that overcomes fatigue",["Coffee beats a half-hour nap","Never nap on the roadside"],"Coffee and fresh air don't fix being tired.","Only sleep fixes tired.");
+Q(2,1,"fatigue","To help stay alert, you should:","Take short breaks before you get drowsy",["Drive the hours you usually sleep","Take cold medicine"],"Plan rest stops every couple hours.","Only sleep fixes tired.");
+Q(2,2,"alcohol","As blood alcohol goes up:","Judgment and self-control are affected",["You see more clearly how it affects you","The effects decrease"],"Judgment goes first, so drinkers think they're fine. Only time sobers you up.","Only time sobers.");
+Q(2,1,"fire","Which fire can you put out with water?","A tire fire",["A gasoline fire","An electrical fire"],"Never use water on electrical or burning-liquid fires. Use a B:C extinguisher.","Water: tires, wood, paper. Never gas or electric.");
+Q(2,1,"cold","Which is true about cold weather driving?","Use windshield washer antifreeze",["Engines can't overheat in cold","Exhaust leaks are less dangerous"],"Engines can still overheat, and exhaust leaks are dangerous in a closed cab.","Cold: washer antifreeze, watch the exhaust.");
+Q(2,2,"hot","In very hot weather, inspect your tires:","Every 2 hours or 100 miles",["Every 4 hours","Once per day","Every 500 miles"],"Never let air out of a hot tire. Pressure drops too low once it cools.","Hot weather: tires every 2 hrs / 100 mi.");
+Q(2,2,"hot","Tires are too hot to touch. Letting 5–10 lbs of air out will cool them.","False",[],"Stop and let them cool. Letting air out leaves them underinflated.","Hot weather: tires every 2 hrs / 100 mi.");
+Q(2,1,"wind","Strong winds are especially a problem when:","Coming out of tunnels",["Driving next to other trucks","Your vehicle is heavier"],"Lighter vehicles have more trouble, and wind gusts hit hard leaving tunnels.","Wind hits leaving tunnels.");
+Q(2,1,"mirror","Convex mirrors show:","A wider view than flat mirrors",["A smaller view","Things closer than they are"],"Things look smaller and farther away than they really are.","Convex = wide view, looks farther.");
+Q(2,2,"mirror","Which is good to remember about mirrors?","There are blind spots your mirrors can't show",["Look in a mirror for several seconds","Convex mirrors make things look closer"],"Glance quickly and often. Blind spots exist on both sides.","Convex = wide view, looks farther.");
+Q(2,1,"mirror","Flat (West Coast) mirrors give the best view straight back.","True",[],"Flat mirrors show true distance; convex show more area.","Convex = wide view, looks farther.");
+Q(2,1,"horn","Why limit your horn use?","It can startle other drivers",["It's not a good way to warn others","You should keep both hands on the wheel"],"Tap it lightly when needed, like when passing.","Horn: short and light.");
+Q(2,2,"pass","Which is NOT suggested when passing a vehicle?","Turn on high beams before passing and leave them on",["Lightly tap your horn","Assume the other driver doesn't see you"],"At night, flash your lights from low to high and back.","Passing at night: flash, don't blind.");
+Q(2,2,"rturn","Making a right turn in a big rig:","Turn wide as you finish the turn, keeping the rear close to the curb",["Swing wide left before turning","Turn wide at the start"],"Swinging left first lets cars sneak in on your right.","Right turn: wide at the end, not the start.");
+Q(2,2,"lturn","There are two left-turn lanes. Use:","The right-hand left-turn lane",["The left-hand one","Either one"],"Starting from the right gives room for off-tracking.","Two left lanes? Take the right one.");
+Q(2,3,"lturn","When turning left, start turning when you:","Reach the center of the intersection",["Enter the intersection","Pass the stop line"],"Turning early lets the rear wheels hit cars waiting to turn.","Left turn: wait for the center.");
+Q(2,1,"back","The safest way to back up is:","Toward the driver's side, getting out to look first",["Toward the right side","Quickly, to save time"],"G.O.A.L. = Get Out And Look. Use a helper if you can.","Back to your side. G.O.A.L.");
+Q(2,1,"stale","A traffic light has been green a long time. You should:","Start slowing down and be ready to stop",["Speed up to make it","Keep your speed"],"A stale green will turn yellow soon.","Stale green = get ready.");
+Q(2,2,"rr","At a railroad crossing:","Never shift gears while crossing the tracks",["Shift up on the tracks","Stop on the tracks to look"],"A stall on the tracks can be deadly.","No shifting on the tracks.");
+Q(2,2,"clear","A bridge shows a posted clearance. You should:","Not assume the sign is right; go slow and be sure",["Trust the sign","Speed up"],"Repaving or packed snow can lower clearance, and an empty trailer rides higher.","Never trust a clearance sign blindly.");
+Q(2,1,"slip","When roads are slippery:","Make turns as gently as possible",["Stop and test traction going uphill","Look a shorter distance ahead"],"Smooth steering, braking and speed changes keep grip.","Slick road = gentle everything.");
+Q(2,2,"clutch","Double clutching means:","Pushing the clutch twice for each shift",["Using two clutch pedals","Shifting two gears at once"],"Clutch in, neutral, clutch out, match revs, clutch in, next gear, clutch out.","In-neutral-out, match revs, in-gear-out.");
+Q(2,1,"clutch","Most heavy vehicles with manual transmissions require double clutching.","True",[],"It matches engine speed to road speed for smooth shifts.","In-neutral-out, match revs, in-gear-out.");
+Q(2,1,"reflect","DOT reflective tape goes on:","Both the tractor and the trailer",["The tractor only","The trailer only"],"It helps others see your rig at night.","Reflective tape: tractor + trailer.");
+
+// 3 Cargo
+Q(3,1,"cresp","Who must make sure cargo is secure, even if someone else loaded it?","The driver",["The shipper only","The dock worker","The receiver"],"You must know your load is safe, balanced and tied down.","Your truck, your cargo.");
+Q(3,2,"ccheck","After starting a trip, do your first cargo check within:","The first 50 miles",["100 miles","3 hours","25 miles"],"Then every 3 hours or 150 miles, and after every break.","50 miles, then 3 hrs / 150 mi.");
+Q(3,2,"ccheck","After your first check, recheck cargo every:","3 hours or 150 miles, and after every break",["6 hours or 300 miles","Once a day","500 miles"],"Loads can shift and straps can loosen.","50 miles, then 3 hrs / 150 mi.");
+Q(3,2,"weights","GVWR means:","The maximum weight a vehicle is rated to carry, including its load",["The total actual weight right now","Weight on one axle","Trailer weight only"],"GVW = actual weight. GVWR = the rated limit. GCW / GCWR = the same for a whole combination.","R = Rating (the limit).");
+Q(3,1,"balance","A key rule for loading cargo is to keep the load:","Balanced in the cargo area",["To the front","To the rear"],"Too much in front = hard steering. Too much in back = light steer axle.","Balanced = safe.");
+Q(3,2,"balance","Too little weight on the drive axles can cause:","Poor traction, so wheels spin",["Hard steering","Brake fade"],"Drive axles need weight to grip.","Balanced = safe.");
+Q(3,2,"cog","A high center of gravity means:","A greater chance of tipping over",["Better handling","More traction"],"Put the heaviest cargo low and spread it out.","Heavy stuff low.");
+Q(3,2,"tie","Cargo needs at least one tiedown for every:","10 feet of cargo",["5 feet","20 feet","1,000 lbs"],"And never fewer than 2 tiedowns.","1 tiedown per 10 ft, never fewer than 2.");
+Q(3,3,"wll","All tiedowns together must hold at least:","Half the weight of the cargo",["The full cargo weight","One-quarter of it","Twice the weight"],"That's the working load limit rule.","Tiedown strength ≥ half the load.");
+Q(3,1,"header","A header board protects you from:","Cargo shifting forward",["Rain","Low wires","Theft"],"It's also called a headache rack.","Header board = front shield.");
+Q(3,2,"sealed","You're hauling a sealed load you can't inspect. You must still:","Stay within gross and axle weight limits",["Break the seal to check","Refuse it"],"You can't see it, but you're still responsible for weight.","Sealed? Still watch weight.");
+Q(3,1,"special","Which is true about cargo types?","Hanging meat or livestock needs extra care on curves",["Oversize loads need no permit when roads are quiet","Liquid tanks should always be totally full"],"Unstable loads shift and raise rollover risk.","Unstable loads: slow on curves.");
+Q(3,2,"special","Livestock haulers use false bulkheads to:","Keep animals bunched so they can't shift",["Keep them warm","Feed them"],"A light livestock load can move around a lot.","Unstable loads: slow on curves.");
+Q(3,2,"drybulk","Dry bulk tanks are tricky because:","They have a high center of gravity and the load can shift",["They're always overweight","They have no brakes"],"Go slow on curves and sharp turns.","Heavy stuff low.");
+Q(3,3,"oversize","Oversize loads usually need:","Special permits, and sometimes escorts or limited driving times",["Nothing special","Only extra lights"],"Oversize rules vary by state and route.","Oversize = permits.");
+Q(3,1,"block","Blocking is used to:","Keep cargo from sliding forward, back or sideways",["Cover the cargo","Weigh the cargo"],"Bracing does the same job from above or across.","Block and brace so nothing slides.");
+Q(3,1,"cover","Why cover cargo?","To protect people from spills and protect cargo from weather",["To hide it","To reduce weight"],"Check covers often so they don't flap loose.","Cover = keep it in, keep weather out.");
+
+// 4 Passengers
+Q(4,1,"pend","You need a P endorsement for a vehicle designed to carry:","16 or more people, including the driver",["10 or more","8 or more","20 or more"],"That counts the driver too.","16+ people = P.");
+Q(4,2,"buscheck","Before driving a bus, check:","Emergency exits, handholds, seats and rider signals",["Only the radio","Passenger luggage contents"],"Riders depend on those working in an emergency.","Check exits, seats, handholds, signals.");
+Q(4,2,"busexit","Emergency exits should be:","Closed while driving and never locked shut",["Propped open for air","Locked","Blocked by bags"],"They have to open fast in an emergency.","Check exits, seats, handholds, signals.");
+Q(4,2,"standee","Riders may not stand:","In front of the standee line",["In the aisle at all","Near the rear door"],"They block your view and can fly forward in a stop.","No one ahead of the standee line.");
+Q(4,2,"hazbus","Which can a bus NEVER carry?","Division 2.3 poison gas",["Small arms ammo labeled ORM-D","Emergency hospital supplies"],"Also banned: liquid Class 6 poison, tear gas, irritating material, most explosives, radioactive in the passenger area.","Buses: no poison gas, liquid poison or tear gas.");
+Q(4,3,"hazbus","A bus may carry at most how much allowed hazmat?","500 lbs total, and no more than 100 lbs of one class",["1,000 lbs total","100 lbs total","No limit if labeled"],"Even allowed items have weight limits.","Buses: 500 lbs total, 100 per class.");
+Q(4,2,"busrr","A bus at a railroad crossing must:","Stop 15–50 feet before, look and listen, open the door if needed",["Slow to 15 mph","Only stop if lights flash"],"Never shift gears on the tracks.","Rails: stop 15–50 ft.");
+Q(4,3,"draw","At a drawbridge with no signal or attendant, stop at least:","50 feet before the draw",["15 feet","100 feet","25 feet"],"Then look to make sure the draw is closed.","Drawbridge: stop 50 ft.");
+Q(4,2,"interlock","The rear-door brake interlock should not be used as:","A parking brake",["A safety feature","A door lock"],"Always set the parking brake.","Interlock is not a parking brake.");
+Q(4,1,"busstop","At a stop where riders get off, announce:","The location, why you stopped, and when you'll leave",["Nothing","Only the time"],"Riders need to know when to be back.","Announce place, reason, departure time.");
+Q(4,2,"busfuel","Don't refuel a bus with riders aboard:","In a closed building, unless it's an emergency",["Outdoors","At night"],"Fumes in an enclosed space are dangerous.","No fueling indoors with riders.");
+Q(4,2,"buscurve","Buses can roll over on curves when:","Going too fast — posted speeds are set for cars",["Fully loaded only","Driving slow"],"Slow down before curves and ramps.","Slow before curves.");
+Q(4,2,"rider","A rider becomes disruptive. Safest move?","Stop at a safe, well-lit place before dealing with it",["Argue while driving","Stop on a busy shoulder"],"Stay in control of the bus first.","Drive first, deal second.");
+Q(4,1,"bags","Baggage on a bus must not block:","The aisle or emergency exits",["The windows","The overhead racks"],"Exits must stay clear for evacuation.","Aisles and exits clear.");
+Q(4,2,"postbus","A bus driver's post-trip inspection should report:","Any defects found, at the end of each shift",["Only crashes","Nothing unless asked"],"The next driver depends on your report.","Report defects every shift.");
+
+// 5 Air Brakes
+Q(5,1,"three","Air brakes include which three systems?","Service, parking and emergency",["Front, rear and trailer","Air, hydraulic and spring","Foot, hand and engine"],"Service = normal stops. Parking = holds when parked. Emergency = uses parts of both if the system fails.","Service, parking, emergency.");
+Q(5,1,"gov","The governor stops the compressor (cut-out) at about:","125 psi",["100 psi","60 psi","150 psi"],"Cut-out about 125, cut-in about 100.","Out at 125, in at 100.");
+Q(5,2,"gov","The compressor starts pumping again (cut-in) at about:","100 psi",["60 psi","125 psi","80 psi"],"It keeps pressure between about 100 and 125.","Out at 125, in at 100.");
+Q(5,2,"safety","The safety relief valve opens at about:","150 psi",["125 psi","100 psi","200 psi"],"It keeps tanks from overpressure.","150 = safety valve pops.");
+Q(5,1,"drain","Why drain the air tanks?","Water and oil collect and can freeze or damage brakes",["To save air","To test the gauge"],"Drain them all the way, at the end of each day.","Drain tanks daily.");
+Q(5,1,"alcohol","An alcohol evaporator helps by:","Reducing ice in the air brake valves",["Cleaning the tank","Cooling the brakes"],"Mainly useful in cold weather.","Alcohol evaporator = anti-freeze for air.");
+Q(5,2,"low","The low air warning must come on before pressure drops below:","60 psi",["20 psi","100 psi","45 psi"],"Older vehicles: half the governor cut-out pressure.","60 psi = warning.");
+Q(5,2,"low","The low air warning comes on while you're driving. You should:","Stop and park safely as soon as possible",["Keep going to the next stop","Pump the brakes"],"Spring brakes could lock up soon.","60 psi = warning.");
+Q(5,2,"spring","Spring brakes come on by themselves when air drops to:","20 to 45 psi",["60 to 80 psi","100 psi","5 psi"],"Usually around 20–45 psi.","20–45 psi = springs lock.");
+Q(5,3,"build","Dual air system: pressure should build from 85 to 100 psi within:","45 seconds",["3 minutes","2 minutes","10 seconds"],"Slower than that means a problem with the compressor or leaks.","85→100 in 45 seconds.");
+Q(5,3,"leak","Combination vehicle, engine off, brakes released. Max air loss?","3 psi per minute",["2 psi per minute","4 psi per minute","5 psi per minute"],"Released: single 2, combo 3. Applied: single 3, combo 4.","Released 2/3. Applied 3/4.");
+Q(5,3,"leak","Combination vehicle, brakes held on (after the first drop). Max loss?","4 psi per minute",["3 psi per minute","2 psi per minute","6 psi per minute"],"The applied test allows 1 psi more.","Released 2/3. Applied 3/4.");
+Q(5,3,"leak","Single vehicle, engine off, brakes released. Max loss?","2 psi per minute",["3 psi per minute","4 psi per minute","1 psi per minute"],"Single vehicles have fewer lines, so less leak allowed.","Released 2/3. Applied 3/4.");
+Q(5,2,"slack","Pulling a slack adjuster by hand, it should not move more than about:","1 inch",["3 inches","Half an inch","2 inches"],"More than that means the brakes need adjusting.","Slack adjuster: max 1 inch.");
+Q(5,1,"knob","The parking brake control on most trucks is:","A yellow diamond push-pull knob",["A red octagon knob","A blue lever"],"Pull out = set. Push in = release. The red octagon is the trailer air supply.","Yellow diamond = parking. Red octagon = trailer air.");
+Q(5,2,"hotpark","Don't set the parking brakes when:","The brakes are very hot or wet in freezing weather",["Parking on a hill","Parking overnight"],"Hot brakes can be damaged; wet ones can freeze. Use wheel chocks.","Hot or frozen? Chock, don't park-brake.");
+Q(5,2,"lag","Air brakes take a moment to work. This brake lag is about:","Half a second",["3 seconds","2 seconds","None"],"It adds about 32 feet at 55 mph. Total stopping is about 450 feet.","Air lag = half a second.");
+Q(5,2,"fan","Fanning (pumping) air brakes:","Wastes air and isn't needed",["Is the best way to stop","Builds pressure"],"You can run low on air.","Don't fan air brakes.");
+Q(5,2,"dual","In a dual air system, the primary system usually runs:","The rear axle brakes",["The front axle","The trailer only"],"Secondary usually runs the front axle.","Primary rear, secondary front.");
+Q(5,2,"scam","The most common foundation brake on heavy trucks is:","The S-cam drum brake",["The wedge brake","The disc brake"],"The S-cam twists to push the shoes against the drum.","S-cam drum = most common.");
+Q(5,3,"svctest","Testing the service brake at about 5 mph, you check for:","Pulling to one side, an odd feel, or a slow stop",["Air leaks","Tire wear"],"Push the pedal firmly and feel how it stops.","5 mph brake test: straight, firm stop.");
+Q(5,3,"downair","Proper air brake use on a long downgrade:","Brake to 5 mph below safe speed, release, repeat",["Light steady pressure","Fan the brakes"],"Each brake use about 3 seconds.","Hit safe speed → brake 5 under → release.");
+Q(5,3,"warntest","How do you test the low air warning?","Engine off, key on, fan the pedal; the warning should come on before 60 psi",["Drain a tank fast","Watch it at start-up"],"Then keep fanning: spring brakes should pop out around 20–45 psi.","60 psi = warning.");
+Q(5,3,"govtest","How do you check the governor cut-out?","Run the engine at fast idle and watch where pressure stops rising",["Pump with the engine off","Pull the red knob"],"It should stop around 125 psi.","Out at 125, in at 100.");
+
+// 6 Combination
+Q(6,1,"roll","To prevent rollovers in a combination:","Keep cargo low and go slow around turns",["Turn quickly","Load heavy cargo on top"],"Trucks roll at speeds below posted limits on ramps.","Low cargo, slow turns.");
+Q(6,2,"whip","Rearward amplification (crack-the-whip) means:","The rear trailer is most likely to roll in a quick lane change",["The tractor rolls first","Trailers follow exactly"],"Quick steering whips the back trailer.","Last trailer flips first.");
+Q(6,1,"offtrack","Off-tracking means:","Rear wheels follow a shorter path than front wheels in a turn",["The trailer leaves the road","The truck drifts on ice"],"Longer rigs off-track more. Watch the rear in turns.","Rear wheels cut corners.");
+Q(6,2,"jack","To stop a trailer jackknife:","Release the brakes so the wheels grip again",["Brake harder","Use the trailer hand brake"],"Locked trailer wheels slide out. Rolling wheels track straight.","Jackknife? Release.");
+Q(6,2,"hvalve","The trailer hand valve should never be used:","For parking",["To test trailer brakes","At all"],"Air can leak off, and the trailer can roll. Always use the parking brake.","Hand valve ≠ parking brake.");
+Q(6,2,"hvalve","Why not use the trailer hand valve while driving?","It can make the trailer skid",["It wears tractor brakes","It drains the battery"],"Braking just the trailer can jackknife the rig.","Hand valve ≠ parking brake.");
+Q(6,1,"lines","Which air line is the emergency (supply) line?","Red",["Blue","Yellow","Black"],"Red = emergency/supply. Blue = service/control.","Red supply, blue service.");
+Q(6,2,"lines","The blue air line is the:","Service (control) line",["Emergency line","Electrical line"],"It carries the signal from your brake pedal and hand valve.","Red supply, blue service.");
+Q(6,2,"redknob","The red trailer air supply knob pops out when pressure drops to:","20 to 45 psi",["60 psi","100 psi","10 psi"],"That seals off the tractor and sets the trailer brakes.","20–45 psi = springs lock.");
+Q(6,2,"tpv","The tractor protection valve:","Keeps air in the tractor if the trailer breaks away or leaks badly",["Boosts trailer brakes","Locks the fifth wheel"],"It saves your tractor brakes.","TPV protects tractor air.");
+Q(6,3,"crossed","Air lines crossed on a trailer without spring brakes means:","You could drive away with no trailer brakes",["Nothing","The brakes lock","The lights fail"],"Always test trailer brakes before driving.","Red to red, blue to blue.");
+Q(6,1,"height","Before backing under to couple, the trailer should be:","Slightly lower than the center of the fifth wheel",["Much higher","Resting on the ground"],"The trailer lifts a bit as the tractor backs under.","Trailer just below the fifth wheel.");
+Q(6,2,"tug","After coupling, test the hookup by:","Pulling forward gently in low gear with trailer brakes locked",["Backing hard","Driving 10 mph"],"If it's not locked, you'll know before it drops.","Tug test in low gear.");
+Q(6,2,"jaws","The locking jaws must close around:","The shank of the kingpin",["The head of the kingpin","The apron","The landing gear"],"Jaws on the head mean a bad hookup.","Jaws on the shank.");
+Q(6,2,"gap","After coupling, between the upper and lower fifth wheel there should be:","No space",["A 1-inch gap","A small gap"],"A gap means the kingpin may sit on top of the jaws.","No gap at the fifth wheel.");
+Q(6,1,"landing","Before driving off after coupling:","Raise the landing gear all the way and secure the handle",["Leave it slightly down","Lower it to the ground"],"Low landing gear can catch on tracks or bumps.","Landing gear all the way up.");
+Q(6,3,"uncouple","Uncoupling: you ease pressure on the locking jaws by:","Backing slightly against the kingpin",["Pulling forward hard","Releasing air"],"That makes the release handle easier to pull.","Ease, chock, gear down, lines off, unlock.");
+Q(6,2,"uncouple","Uncoupling: before unlocking the fifth wheel:","Chock the trailer, lower the landing gear and disconnect the lines",["Release trailer brakes","Raise the landing gear"],"The trailer must be supported before you pull out.","Ease, chock, gear down, lines off, unlock.");
+Q(6,1,"gentle","Steer combination vehicles:","Gently and smoothly",["With quick moves","With one hand"],"Sudden moves cause rollovers and jackknifes.","Low cargo, slow turns.");
+Q(6,3,"trtest","To test trailer service brakes:","Roll slowly and apply the trailer hand valve",["Pull the red knob at speed","Use the parking brake"],"You should feel the trailer brakes slow you.","Test trailer brakes before you roll.");
+Q(6,3,"trtest","To test the trailer emergency brakes:","Pull out the trailer air supply knob and tug gently",["Disconnect the red line while moving","Pump the foot brake"],"The trailer should hold.","Test trailer brakes before you roll.");
+
+// 7 Doubles & Triples
+Q(7,1,"heavy","Pulling doubles, the heavier trailer goes:","First, right behind the tractor",["Last","Doesn't matter"],"Lighter trailer in back reduces crack-the-whip.","Heavy first, light last.");
+Q(7,2,"lastroll","Which trailer is most likely to tip over?","The last trailer",["The first trailer","The tractor"],"Rearward amplification grows with each trailer.","Last trailer flips first.");
+Q(7,2,"airlast","How do you check that air reaches the last trailer?","Open the shut-off valve at the back of the last trailer and listen",["Look at the gauge","Kick the tires"],"Air should rush out. Then close it.","Air to the last trailer? Open and listen.");
+Q(7,2,"shutoff","Air line shut-off valves should be:","Open on all trailers except the back of the last one",["All closed","All open"],"If one is closed, trailers behind it have no brakes.","Air to the last trailer? Open and listen.");
+Q(7,1,"dolly","A converter dolly is:","A coupling device with axles and a fifth wheel to pull a second trailer",["A forklift","A trailer jack"],"It turns a semitrailer into a full trailer.","Dolly = fifth wheel on wheels.");
+Q(7,1,"full","A full trailer is supported by its own axles with none of its weight on the towing vehicle. It is a:","Full trailer",["Semi trailer","Conventional tractor","Cab-over"],"A semitrailer rests on the tractor's fifth wheel.","Full trailer = stands on its own.");
+Q(7,1,"conv","The engine of which tractor is under a hood in front of the cab?","Conventional tractor",["Cab-over engine","Full trailer"],"A cab-over (COE) has the engine under the cab.","Conventional = nose. Cab-over = flat face.");
+Q(7,2,"space","Doubles and triples need:","More following distance and space",["Less space","The same as a single"],"They take longer to stop and react slower.","More trailers, more space.");
+Q(7,3,"pintle","When uncoupling, never unlock the pintle hook with:","The dolly still under the rear trailer",["The engine running","The lights on"],"The tow bar can fly up and hurt you.","Dolly out before pintle open.");
+Q(7,2,"dollyh","Before coupling the second trailer, it should be:","Slightly lower than the center of the dolly's fifth wheel",["Higher","Touching the ground"],"Same rule as a regular coupling.","Trailer just below the fifth wheel.");
+Q(7,2,"dollyb","If the second trailer has no spring brakes, before coupling:","Chock its wheels or charge and set its air brakes",["Just back under it","Lower the landing gear"],"Otherwise it can roll away.","Secure it before you couple.");
+Q(7,1,"tend","Doubles and triples require which endorsement?","T",["N","P","X"],"T stands for twins and triples.","T-P-N-H-X-S.");
+Q(7,2,"steer7","Best way to avoid rolling doubles:","Steer gently and slow down on curves and ramps",["Turn quickly","Brake in curves"],"Smooth inputs reduce crack-the-whip.","Low cargo, slow turns.");
+Q(7,3,"dollyinsp","On the converter dolly, check:","Air tank drain, safety chains, pintle hook, lights and tires",["Only the tires","Only the grease"],"The dolly is a full part of your rig.","Inspect the dolly like a trailer.");
+Q(7,2,"backd","Backing doubles or triples is:","Very hard — plan routes so you don't need to",["The same as a single","Easier than a single"],"Many drivers can't back them at all.","Plan to pull through.");
+
+// 8 Tank
+Q(8,1,"nend","A tank endorsement is needed for tanks totaling:","1,000 gallons or more (each over 119 gallons)",["Any size","Over 5,000 gallons","Only hazmat tanks"],"That includes tanks temporarily attached.","1,000 gallons = N.");
+Q(8,1,"surge","Liquid surge is most dangerous in:","A partially filled tank",["A full tank","An empty tank"],"The wave can push the truck forward or sideways.","Half full = most surge.");
+Q(8,2,"baffle","Baffles help control:","Front-to-back surge",["Side-to-side surge","Rollover"],"Side-to-side surge still happens, so steer gently.","Baffles stop front-back, not side-side.");
+Q(8,2,"smooth","Smooth bore (unbaffled) tanks are:","Hard to control because liquid surges freely",["The easiest to drive","Always full"],"Be extra careful stopping and starting.","No baffles = big surge.");
+Q(8,2,"smooth","Smooth bore tanks often carry:","Food products like milk",["Gasoline","Sand"],"Baffles are hard to clean, so food tanks skip them.","No baffles = big surge.");
+Q(8,1,"tcog","Tankers roll over easily because they have:","A high center of gravity",["Extra axles","Light weight"],"Go well below posted speeds on curves.","Heavy stuff low.");
+Q(8,2,"outage","Outage means:","Leaving room for liquid to expand",["Running out of fuel","A leak"],"Liquids expand when they warm up.","Outage = room to expand.");
+Q(8,2,"dense","Dense liquids like some acids may:","Only be loaded part way so you're not overweight",["Be filled to the top","Be mixed with water"],"A full tank could be over legal weight.","Heavy liquid = partial load.");
+Q(8,2,"tstop","When stopping a tanker:","Keep steady pressure and don't release too soon",["Pump the brakes","Release early"],"Releasing too early lets the surge shove you forward.","Steady brake, release late.");
+Q(8,3,"tcurve","The safe speed on a curve for a tanker can be:","Well below the posted speed",["The posted speed","Above the posted speed"],"Rollovers happen at posted speeds.","Slow before curves.");
+Q(8,2,"tleak","Driving a leaking tank:","Is a crime — you can be cited and fined",["Is fine if small","Only matters for hazmat"],"Check for leaks before and during the trip.","Leak = don't drive.");
+Q(8,2,"tslip","On slippery roads with a tanker:","Turn off the retarder and go extra slow",["Use the retarder more","Brake hard"],"Surge plus slick roads is a bad combo.","Retarder saves brakes. Off on slick roads.");
+Q(8,3,"tcheck","Before driving a tanker, check that:","Manholes and valves are closed and emergency shut-offs work",["Valves are open","Manholes are open for air"],"Know where your emergency shut-offs are.","Closed and ready to shut off.");
+Q(8,2,"bulkhead","Tanks with bulkheads (compartments) need attention to:","Weight distribution across axles",["Color codes","Temperature"],"Loading one end can overload an axle.","Balanced = safe.");
+
+// 9 Hazmat
+Q(9,1,"tsa","To get an H endorsement you must pass a knowledge test and:","A TSA background check",["5 years of experience","A road test in a tanker"],"The security threat assessment includes fingerprints.","H = test + TSA check.");
+Q(9,1,"refuse","No H endorsement and you're asked to haul placarded hazmat. You should:","Refuse the load",["Haul to the nearest hand-off","Haul it and file a report after"],"Driving it without the endorsement is illegal.","No H = no hazmat.");
+Q(9,1,"plac4","Placards go on:","All four sides of the vehicle",["Front and back only","Sides only"],"Front, rear and both sides, readable from each direction.","Placards: all 4 sides.");
+Q(9,2,"t2","Most hazmat (Table 2) needs placards once the total is:","1,001 lbs or more",["Any amount","500 lbs","5,000 lbs"],"Table 1 materials need placards in any amount.","Table 2 = 1,001 lbs. Table 1 = any amount.");
+Q(9,2,"t1","Which needs placards in ANY amount?","Division 2.3 poison gas",["Class 3 flammable liquid","Class 8 corrosive","Class 9 miscellaneous"],"Table 1: explosives 1.1–1.3, poison gas 2.3, dangerous when wet 4.3, 5.2 Type B temp-controlled, 6.1 inhalation hazard, Radioactive Yellow III.","Table 2 = 1,001 lbs. Table 1 = any amount.");
+Q(9,2,"papers","While driving, hazmat shipping papers must be:","Within reach with your seat belt on, or in the driver door pouch",["Locked in the glove box","In the trailer"],"Emergency crews need to find them fast.","Papers: in reach or in the door.");
+Q(9,2,"papers","When you leave the cab, shipping papers go:","On the driver's seat or in the driver door pouch",["With you","In the sleeper"],"Responders know to look there.","Papers: in reach or in the door.");
+Q(9,2,"hmfirst","On mixed shipping papers, hazmat items must be:","Listed first, highlighted, or marked X in the HM column",["Listed last","Left off"],"They must stand out.","Hazmat first or marked.");
+Q(9,1,"cls","Class 3 hazmat is:","Flammable liquids",["Explosives","Gases","Corrosives"],"1 explosives, 2 gases, 3 flammable liquids, 4 flammable solids, 5 oxidizers, 6 poisons, 7 radioactive, 8 corrosives, 9 misc.","1 Boom, 2 Gas, 3 Liquid fire, 4 Solid fire, 5 Oxygen, 6 Poison, 7 Glow, 8 Burns, 9 Misc.");
+Q(9,1,"cls","Class 8 hazmat is:","Corrosives",["Poisons","Radioactive","Oxidizers"],"Corrosives eat through skin and metal.","1 Boom, 2 Gas, 3 Liquid fire, 4 Solid fire, 5 Oxygen, 6 Poison, 7 Glow, 8 Burns, 9 Misc.");
+Q(9,2,"cls","Class 1 hazmat is:","Explosives",["Gases","Poisons","Flammable solids"],"Divisions 1.1 to 1.6.","1 Boom, 2 Gas, 3 Liquid fire, 4 Solid fire, 5 Oxygen, 6 Poison, 7 Glow, 8 Burns, 9 Misc.");
+Q(9,2,"cls","Class 7 hazmat is:","Radioactive",["Corrosives","Explosives","Gases"],"Radioactive packages carry a transport index.","1 Boom, 2 Gas, 3 Liquid fire, 4 Solid fire, 5 Oxygen, 6 Poison, 7 Glow, 8 Burns, 9 Misc.");
+Q(9,2,"smoke","No smoking within how far of a vehicle carrying Class 1, 2.1, 3, 4 or 5?","25 feet",["10 feet","50 feet","100 feet"],"That applies while loading, unloading and parked.","No smoking: 25 ft.");
+Q(9,3,"park1","With 1.1, 1.2 or 1.3 explosives, never park within:","5 ft of the road, or 300 ft of a bridge, tunnel, building or open fire",["50 ft of a building","10 ft of the road"],"And the vehicle must always be attended.","Explosives: 5 ft from road, 300 ft from bridges and buildings.");
+Q(9,2,"attend","An attended vehicle means you're:","Awake, not in the sleeper, in the truck or within 100 ft with a clear view",["Within 1 mile","Asleep in the sleeper"],"You must be able to act fast.","Attended = awake, 100 ft, clear view.");
+Q(9,2,"cargotank","While a cargo tank is loaded or unloaded, someone must:","Watch it from within 25 feet",["Be within 100 feet asleep","Be in the building"],"They must have a clear view and know the hazards.","Cargo tank loading: 25 ft watch.");
+Q(9,2,"rrhaz","Placarded vehicles at railroad crossings must:","Stop 15 to 50 feet before the tracks",["Slow to 10 mph","Stop only if a train comes"],"Same rule as buses.","Rails: stop 15–50 ft.");
+Q(9,2,"fuel","When fueling a placarded vehicle:","Turn off the engine and keep someone at the nozzle",["Leave the engine running","Fuel from inside the cab"],"The person controls the fuel flow.","Fueling: engine off, someone at the nozzle.");
+Q(9,2,"ext","Placarded vehicles need a fire extinguisher rated at least:","10 B:C",["5 B:C","2 A","20 A"],"B:C covers burning liquids and electrical fires.","Hazmat extinguisher: 10 B:C.");
+Q(9,2,"htire","Placarded vehicle with dual tires: check tires:","At the start of each trip and each time you park",["Once a week","Only in hot weather"],"A flat dual can overheat and start a fire.","Check tires every stop.");
+Q(9,2,"flare","Near flammable cargo, never use:","Flares or other burning signals",["Reflective triangles","Hazard lights"],"Use reflective triangles instead.","No flames near flammables.");
+Q(9,1,"erg","The Emergency Response Guidebook is used by:","Firefighters, police and emergency crews",["Shippers to price loads","Drivers to plan routes"],"It tells responders how to handle each material.","ERG = responder's book.");
+Q(9,2,"idnum","The 4-digit ID number tells emergency crews:","Exactly what the material is",["Its weight","Who shipped it"],"They look it up in the ERG.","ID number = what it is.");
+Q(9,3,"order","A basic shipping description goes in this order:","ID number, shipping name, hazard class, packing group",["Class, name, weight, ID","Name, weight, shipper, class"],"Memory hook: I See Hazards Please (ID, Shipping name, Hazard class, Packing group).","I See Hazards Please.");
+Q(9,3,"pg","Packing Group I means:","Great danger",["Minor danger","Medium danger"],"I = great, II = medium, III = minor.","PG I big danger, III small.");
+Q(9,2,"rq","RQ on shipping papers means:","Reportable quantity — a spill this size must be reported",["Required quickly","Rear quarter load"],"Report spills to the right authorities.","RQ = report it.");
+Q(9,3,"dangerous","A DANGEROUS placard can replace separate Table 2 placards unless:","2,205 lbs or more of one kind was loaded at one place",["You carry any explosives","It's raining"],"Then that material needs its own placard.","DANGEROUS ok, unless 2,205 lbs of one kind.");
+Q(9,2,"shipper","Who packages, labels and names the hazmat?","The shipper",["The driver","The receiver"],"The carrier transports it. The driver checks and follows the rules.","Shipper labels, driver checks.");
+Q(9,3,"food","Division 6.1 poisons can't be loaded with:","Food for people or animals",["Steel beams","Empty pallets"],"Poison can contaminate food.","Poison never rides with food.");
+Q(9,3,"ti","The total transport index of radioactive packages can't exceed:","50",["10","100","25"],"The TI tells how much radiation control is needed.","Radioactive TI max 50.");
+Q(9,2,"leak","A hazmat package is leaking. You should:","Not touch it or sniff it; warn people and call for help",["Smell it to identify it","Clean it up yourself"],"Keep people away and upwind.","Leak: don't touch, don't sniff.");
+
+// 10 School Bus
+Q(10,1,"dz","The danger zone in front of a school bus can reach:","30 feet from the front bumper",["5 feet","100 feet","3 feet"],"The first 10 feet are the most dangerous.","Danger zone up to 30 ft, worst in the first 10.");
+Q(10,2,"dz","The most dangerous part of the danger zone is:","The first 10 feet from the bus",["The last 10 feet","Behind the bus only"],"Kids there are hardest to see.","Danger zone up to 30 ft, worst in the first 10.");
+Q(10,2,"flatm","Flat side mirrors on a school bus should show about:","200 feet behind the bus",["Only the rear tires","The front bumper"],"Convex mirrors show the side of the bus.","Flat = 200 ft back. Crossover = front.");
+Q(10,1,"cross","Crossover mirrors let you see:","The area in front of the bus",["The roof","Far behind"],"They cover the front danger zone.","Flat = 200 ft back. Crossover = front.");
+Q(10,2,"amber","Turn on the amber warning lights about:","100–300 feet (5–10 seconds) before the stop",["At the stop","1,000 feet before"],"Red lights go on once you're stopped.","Amber 100–300 ft before, red when stopped.");
+Q(10,2,"red","Flashing red lights on a school bus mean:","The bus is stopped to load or unload, and traffic must stop",["The bus is slowing","An emergency only"],"Keep them on until kids are safe.","Amber 100–300 ft before, red when stopped.");
+Q(10,2,"walk","Students crossing should walk:","About 10 feet in front of the bus, where you can see them",["Behind the bus","Right against the bumper"],"They should wait for your signal.","Cross 10 ft in front, on your signal.");
+Q(10,3,"missing","A student is missing after unloading. You should:","Secure the bus and search around and under it before moving",["Drive on and call later","Back up to look"],"Never move until every child is found.","Missing kid = bus doesn't move.");
+Q(10,2,"evac","Evacuate the bus when:","There's a fire, or the bus is stalled on or near tracks",["It's raining","You're running late"],"Also if the bus could shift position or a hazmat leak is near.","Fire or tracks = evacuate.");
+Q(10,2,"brr","At a railroad crossing a school bus should:","Stop 15–50 feet before, open the door and window, look and listen",["Slow down only","Stop on the tracks"],"Never shift gears on the tracks.","Rails: stop 15–50 ft.");
+Q(10,2,"tail","School bus tail swing can be up to:","3 feet",["10 feet","1 foot"],"Check mirrors before and during turns.","Tail swing 3 ft.");
+Q(10,1,"drop","A student drops something near the bus. Teach them to:","Never pick it up; tell the driver",["Grab it quickly","Crawl under for it"],"Kids bending down near the bus can't be seen.","Dropped it? Tell the driver.");
+Q(10,2,"bback","Backing a school bus:","Should be avoided; if you must, use a lookout",["Is fine near kids","Is normal at stops"],"Never back where students are.","Avoid backing. Use a lookout.");
+Q(10,3,"count","After unloading you should:","Count students and make sure all are clear before moving",["Leave right away","Close the doors and go"],"Check mirrors all around.","Count before you roll.");
+
+// 11 Vehicle Inspection
+Q(11,1,"hood","Under the hood you check:","Leaks, hoses, belts and fluid levels",["Tire pressure","Seat height"],"Oil, coolant, power steering, wiring.","Hood: leaks, hoses, belts, fluids.");
+Q(11,2,"belt","A drive belt should not have more than about:","3/4 inch of play",["2 inches","No play at all","1 1/2 inches"],"Also look for cracks or fraying.","Belt play max 3/4 inch.");
+Q(11,2,"oilp","After starting the engine, oil pressure should:","Come up to normal within seconds",["Take 5 minutes","Read zero"],"If it doesn't, shut the engine off.","Oil pressure up in seconds.");
+Q(11,2,"drum","A cracked brake drum:","Must be replaced",["Is fine if small","Can be welded"],"Drums can't have cracks longer than half the friction area.","Cracked drum = replace.");
+Q(11,2,"lining","Brake linings must not be thinner than:","1/4 inch",["1/8 inch","1/2 inch"],"And no oil, grease or fluid on them.","Shoes: clean and 1/4 inch+.");
+Q(11,2,"recap","Recapped or retreaded tires are not allowed on:","The front wheels of a bus",["Trailer wheels","Drive wheels"],"A front blowout on a bus is too dangerous.","No recaps on bus front wheels.");
+Q(11,1,"exh","Exhaust system: look for:","Loose or broken parts and leaks",["Shiny pipes","Paint"],"Exhaust leaks can put fumes in the cab.","Exhaust: no leaks.");
+Q(11,2,"frame","Frame inspection: look for:","Cracks, broken welds, holes or bends",["Mud","Rust color"],"Cracks in the frame are a serious defect.","Frame: no cracks or bends.");
+Q(11,1,"lights","In step 4 (engine off), you check:","That all lights work",["Brakes","Tire tread"],"Low beams, high beams, flashers, clearance lights.","Step 4 = lights.");
+Q(11,2,"susp","Suspension parts to check:","Springs, hangers, U-bolts, torque rods and shocks",["Seats and radio","Wipers"],"Broken or missing parts can let the axle shift.","Suspension: springs, hangers, U-bolts, shocks.");
+Q(11,2,"susp","Leaking shock absorbers are:","A defect",["Normal","Only cosmetic"],"Report and fix them.","Suspension: springs, hangers, U-bolts, shocks.");
+Q(11,3,"incab","The in-cab air brake check includes:","Leak rate, low air warning, and spring brake pop-out",["Radio and horn only","Seat belt only"],"Plus parking brake and service brake tests.","In-cab: leak, warning, pop-out, park, service.");
+Q(11,2,"steerp","Steering parts to check:","Steering box, linkage and power steering for leaks or looseness",["The horn","The mirrors"],"Loose steering is dangerous.","Steering play max = 10° / 2 inches.");
+Q(11,2,"name","During the pre-trip test you must:","Point to each part, name it, and say what you're checking for",["Look quietly","Only name the part"],"Say it like: mounted, secure, not cracked, not leaking.","Point, name, explain.");
+
+// 12 Basic Control Skills
+Q(12,1,"bcx","Which is a basic control skills exercise?","Alley dock",["Highway merge","Railroad crossing","Lane change"],"The exercises are done in a course, not on the road.","Straight back, offset back, parallel park, alley dock.");
+Q(12,2,"bcx","Basic control exercises include:","Straight-line backing, offset backing, parallel parking and alley dock",["Turns, stops and curves","Pre-trip and air brake test"],"Your state may use some or all of these.","Straight back, offset back, parallel park, alley dock.");
+Q(12,1,"enc","An encroachment is:","Touching or crossing a boundary line or cone",["Stopping to look","Pulling forward to fix position"],"Each one costs points.","Encroach = touch a line.");
+Q(12,1,"pull","A pull-up is:","Stopping and pulling forward to fix your position",["Parking too close","Stalling"],"A few are allowed; too many cost points.","Pull-up = fix by pulling forward.");
+Q(12,2,"goal12","Before you get out to look, you must:","Put it in neutral and set the parking brake",["Leave it in reverse","Keep it rolling"],"A rolling truck with no driver is a fail.","G.O.A.L.: neutral + brake first.");
+Q(12,2,"looks","Getting out to look and pull-ups are:","Allowed, but too many cost points",["Never allowed","Unlimited"],"Use them wisely.","Pull-up = fix by pulling forward.");
+Q(12,2,"final","Final position matters because:","You must finish inside the box where the examiner says",["Only speed counts","It doesn't"],"Too far from the end line can cost points.","Finish inside the box.");
+Q(12,2,"bslow","A good backing habit is:","Back slowly, use 4-way flashers and check both mirrors",["Back fast","Use one mirror"],"Slow gives you time to correct.","Back slow, flashers on, both mirrors.");
+
+// 13 On-Road
+Q(13,1,"stopline","At a stop sign you must:","Come to a full stop behind the stop line or crosswalk",["Roll through slowly","Stop past the line"],"If you can't see, stop first, then creep forward.","Full stop behind the line.");
+Q(13,2,"sig","On the road test, signal:","Well before turning or changing lanes, then cancel it",["Only if cars are near","After you start turning"],"Forgetting to cancel costs points.","Signal early, cancel after.");
+Q(13,2,"coast","On the road test, avoid:","Coasting in neutral or with the clutch pushed in",["Using mirrors","Downshifting"],"Stay in gear for control.","Never coast.");
+Q(13,2,"rollback","Starting on a hill you should:","Not roll back",["Roll back a little","Use neutral"],"Use the brake and clutch smoothly.","No rollback.");
+Q(13,2,"rr13","At railroad tracks on the road test:","Look both ways and don't shift gears on the tracks",["Speed up","Stop on the tracks"],"Examiners watch your head check.","No shifting on the tracks.");
+Q(13,3,"fail","Which causes an automatic fail on the road test?","A traffic violation or a dangerous action",["A slow turn","Checking mirrors"],"Also: a crash, or not obeying a sign or signal.","Violation or danger = fail.");
+Q(13,2,"merge","Merging onto an expressway:","Check mirrors, signal and match traffic speed",["Stop at the end of the ramp","Merge slowly"],"Find a gap early.","Merge: mirrors, signal, match speed.");
+Q(13,2,"hands","How many hands on the wheel?","Both, except when shifting",["One","Whatever's comfortable"],"Opposite sides of the wheel.","Two hands, always.");
+Q(13,1,"mir13","Examiners want you to check mirrors:","Often, especially before turns and lane changes",["Only when backing","Never"],"Move your head so they see you look.","Check mirrors often.");
+
+const KEY='brq1';
+const fresh=()=>({mode:'custom',pick:CH.map(c=>c[0]),focus:2,qs:{},ch:{},turn:0,due:[],badges:[],life:{ans:0,ok:0,pts:0,best:0},run:null,last:null});
+let S=fresh(),cur=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.qs?Object.assign(fresh(),s):null}catch(e){return null}};
+const qs=id=>S.qs[id]||(S.qs[id]={c:0,w:0,last:-99,box:0});
+const cs=n=>S.ch[n]||(S.ch[n]={lvl:1,rec:[],c:0,w:0});
+const pct=(c,w)=>c+w?Math.round(100*c/(c+w)):0;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gears=l=>'●'.repeat(l)+'○'.repeat(3-l);
+const lvlName=['','Easy','Medium','Hard'];
+const say=t=>{$('#say').textContent=t};
+
+function weakChapters(){return CH.map(c=>c[0]).filter(n=>{const h=S.ch[n];return h&&h.c+h.w>=2&&h.c/(h.c+h.w)<.75})}
+function strongChapters(){return CH.map(c=>c[0]).filter(n=>{const h=S.ch[n];return h&&h.c+h.w>=3&&h.c/(h.c+h.w)>=.85})}
+
+function pool(){
+  let P;
+  if(S.mode==='full')P=QS;
+  else if(S.mode==='focus')P=QS.filter(q=>q.c===S.focus);
+  else if(S.mode==='weak'){const wc=weakChapters();P=QS.filter(q=>{const s=S.qs[q.id];return (s&&s.w>s.c)||wc.includes(q.c)});if(P.length<4)P=QS}
+  else P=QS.filter(q=>S.pick.includes(q.c));
+  return P.length?P:QS;
+}
+function choose(boss){
+  const P=pool(),ids=new Set(P.map(q=>q.id));
+  if(!boss){const i=S.due.findIndex(d=>d.at<=S.turn&&ids.has(d.id)&&(!cur||d.id!==cur.q.id));if(i>-1){const d=S.due.splice(i,1)[0];return{q:QS[d.id],back:true}}}
+  let C=P;if(boss){const hi=P.filter(q=>q.l===3);if(hi.length)C=hi}
+  const W=C.map(q=>{const s=S.qs[q.id],d=Math.abs(q.l-cs(q.c).lvl);let w=d===0?3:d===1?1:.3;if(!s)w*=2;else{if(S.turn-s.last<10)w*=.03;if(s.box>=3)w*=.25;if(s.w>s.c)w*=3}if(cur&&q.id===cur.q.id)w=0;return w});
+  const tot=W.reduce((a,b)=>a+b,0);
+  if(!tot)return{q:C[Math.floor(Math.random()*C.length)]};
+  let r=Math.random()*tot;for(let i=0;i<C.length;i++){r-=W[i];if(r<=0)return{q:C[i]}}
+  return{q:C[C.length-1]};
+}
+
+function strip(){
+  const r=S.run||{pts:0,streak:0,ans:0,ok:0};
+  $('#strip').innerHTML=[[r.pts,'Points'],[r.streak,'Streak'],[r.ans?pct(r.ok,r.ans-r.ok)+'%':'–','Right'],[r.ans,'Answered']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+}
+
+function nextQ(){
+  S.turn++;
+  const boss=S.run.ans>0&&(S.run.ans+1)%10===0;
+  const p=choose(boss),q=p.q;
+  const tf=q.a==='True'||q.a==='False';
+  cur={q,boss,back:!!p.back,opts:tf?['True','False']:shuffle([q.a,...q.w]),t0:Date.now(),done:false,lost:false};
+  $('#qch').textContent=`Ch ${q.c} · ${chName(q.c)}`;
+  $('#qlvl').innerHTML=`<span class="gears">${gears(q.l)}</span> ${lvlName[q.l]}`;
+  $('#qboss').hidden=!boss;$('#qback').hidden=!cur.back;
+  $('#qtext').textContent=q.q;
+  $('#opts').innerHTML=cur.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="l">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`).join('');
+  $('#fb').hidden=true;$('#lostbox').hidden=true;$('#lostrow').hidden=false;$('#next').hidden=true;$('#report').hidden=true;
+  say(boss?'Boss round! Hardest question, double points.':cur.back?'This one came back. Show it who\'s boss.':['Eyes up, hands on the wheel.','Next stop coming up.','You got this, driver.','Keep it between the lines.'][S.turn%4]);
+  strip();save();
+}
+
+function answer(i){
+  if(!cur||cur.done)return;cur.done=true;
+  const q=cur.q,picked=cur.opts[i]===q.a,ok=picked&&!cur.lost,secs=(Date.now()-cur.t0)/1000;
+  const s=qs(q.id),h=cs(q.c);s.last=S.turn;
+  if(ok){s.c++;s.box=Math.min(4,s.box+1);h.c++}else{s.w++;s.box=0;h.w++}
+  h.rec.push(ok?1:0);let shift='';
+  if(ok&&h.rec.length>=3&&h.rec.slice(-3).every(x=>x)&&h.lvl<3){h.lvl++;h.rec=[];shift='up'}
+  else if(!ok&&h.rec.length>=2&&h.rec.slice(-2).every(x=>!x)&&h.lvl>1){h.lvl--;h.rec=[];shift='down'}
+  if(!ok){
+    S.due=S.due.filter(d=>d.id!==q.id);
+    const sib=QS.filter(x=>x.k===q.k&&x.id!==q.id);
+    if(sib.length){const x=sib[Math.floor(Math.random()*sib.length)];if(!S.due.some(d=>d.id===x.id))S.due.push({id:x.id,at:S.turn+2})}
+    S.due.push({id:q.id,at:S.turn+5});
+  }
+  const R=S.run;let pts=0;
+  if(ok){R.streak++;pts=10*q.l+Math.min(10,2*(R.streak-1));if(cur.boss)pts*=2}else R.streak=0;
+  R.best=Math.max(R.best,R.streak);R.ans++;if(ok)R.ok++;R.pts+=pts;R.t.push(secs);if(ok&&secs<12)R.fast++;
+  S.life.ans++;if(ok)S.life.ok++;S.life.pts+=pts;S.life.best=Math.max(S.life.best,R.streak);
+  let badge=false;const n=h.c+h.w;if(n>=8&&h.c/n>=.85&&!S.badges.includes(q.c)){S.badges.push(q.c);badge=true}
+  document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(cur.opts[j]===q.a)b.classList.add('ok');else if(j===i)b.classList.add('bad')});
+  const fb=$('#fb');fb.hidden=false;fb.className=ok?'good':'miss';
+  const lvlLine=shift==='up'?`<p><b>Level up!</b> ${esc(chName(q.c))} questions just got harder.</p>`:shift==='down'?`<p><b>Gearing down.</b> Easier ${esc(chName(q.c))} questions for a bit, then we climb again.</p>`:'';
+  const badgeLine=badge?`<p><b>Badge earned: ${esc(chName(q.c))}!</b> That stop turns gold in the garage.</p>`:'';
+  if(ok){
+    fb.innerHTML=`<h3>${['Nice driving!','Smooth shift!','Clean pass!','Right on!'][S.turn%4]} +${pts}</h3><p><span class="rule">${esc(q.r)}</span></p>${lvlLine}${badgeLine}`;
+    say(R.streak>=3?`${R.streak} in a row! Honk honk!`:'Good. Keep rolling.');
+  }else if(picked){
+    fb.innerHTML=`<h3>Now you've got it.</h3><p>Since you used the breakdown, this one comes back soon to lock it in.</p><p>Remember: <span class="rule">${esc(q.r)}</span></p>${lvlLine}`;
+    say('That\'s how we learn. It\'ll come back around.');
+  }else{
+    fb.innerHTML=`<h3>Not quite.</h3><p><b>Right answer:</b> ${esc(q.a)}</p><p>${esc(q.y)}</p><p>Remember: <span class="rule">${esc(q.r)}</span></p><p class="small muted">This one comes back in a few questions, asked a different way.</p>${lvlLine}`;
+    say('Weak spot found. We\'re fixing it.');
+  }
+  $('#lostrow').hidden=true;$('#next').hidden=false;
+  if(R.ans%4===0)report();
+  strip();save();$('#next').focus({preventScroll:true});
+}
+
+function understanding(){
+  const L=S.life;const a=L.ans?L.ok/L.ans:0;
+  if(L.ans<8)return'Learner permit';
+  if(a>=.9)return'Road legend';if(a>=.8)return'Pro driver';if(a>=.65)return'Road ready';return'Rookie';
+}
+function report(){
+  const R=S.run,avg=R.t.length?R.t.reduce((a,b)=>a+b,0)/R.t.length:0,conf=R.ans?Math.round(100*R.fast/R.ans):0;
+  const wk=weakChapters(),st=strongChapters();
+  $('#report').hidden=false;
+  $('#report').innerHTML=`<h3>Pit stop report</h3><div class="rgrid">
+    <div><b>${R.pts}</b><span>Score this run</span></div>
+    <div><b>${R.ok}/${R.ans}</b><span>Accuracy ${pct(R.ok,R.ans-R.ok)}%</span></div>
+    <div><b>${esc(understanding())}</b><span>Understanding level</span></div>
+    <div><b>${avg.toFixed(1)}s</b><span>Avg speed · ${conf}% fast and right</span></div></div>
+    <p style="margin:12px 0 4px"><b>Weak areas</b></p><div class="chips w">${wk.length?wk.map(n=>`<i>${esc(chName(n))}</i>`).join(''):'<span>None yet. Keep going.</span>'}</div>
+    <p style="margin:12px 0 4px"><b>Strong areas</b></p><div class="chips s">${st.length?st.map(n=>`<i>${esc(chName(n))}</i>`).join(''):'<span>Building up. 85% earns a spot here.</span>'}</div>
+    <p class="small" style="color:#c9ccd2;margin-top:12px">Goal: 85–90% accuracy across every chapter you'll test on.</p>`;
+}
+
+function lost(){
+  if(!cur||cur.done||cur.lost)return;cur.lost=true;
+  const q=cur.q,h=cs(q.c);
+  const box=$('#lostbox');box.hidden=false;
+  box.innerHTML=`<p style="margin:0 0 6px"><b>Let's break it down.</b></p><p style="margin:0 0 6px">1. What it's about: ${esc(chName(q.c))}.</p><p style="margin:0 0 6px">2. The key idea: ${esc(q.y)}</p><p style="margin:0">3. Shortcut: <span class="rule">${esc(q.r)}</span></p><p class="small muted" style="margin:8px 0 0">Now pick your answer. No points this time, and it comes back later.</p>`;
+  if(h.lvl>1){h.lvl--;h.rec=[]}
+  $('#lostrow').hidden=true;say('No stress. Read it, then pick.');
+}
+
+function renderHome(){
+  const L=S.life;
+  $('#life').innerHTML=[[L.pts,'Total points'],[L.ans?pct(L.ok,L.ans-L.ok)+'%':'–','All-time right'],[S.badges.length+'/13','Badges'],[L.best,'Best streak']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
+  const m=S.mode;
+  $('#roadtitle').textContent=m==='focus'?'Pick one chapter':m==='custom'?'Choose your stops':m==='weak'?'Your weak spots':'All 13 stops';
+  $('#roadhint').textContent=m==='focus'?'Tap the one chapter you want to drill.':m==='custom'?'Tap stops to add or remove them. A gold stop means you earned that chapter\'s badge.':m==='weak'?(weakChapters().length?'Red-flag chapters and missed questions get the most time.':'No weak spots yet, so this plays everything until some show up.'):'Every chapter, mixed together.';
+  $('#pickbtns').hidden=m!=='custom';
+  const wk=weakChapters();
+  $('#road').innerHTML=CH.map(([n,name])=>{
+    const h=S.ch[n],a=h?pct(h.c,h.w):0,lv=h?h.lvl:1;
+    const on=m==='full'||(m==='custom'&&S.pick.includes(n))||(m==='focus'&&S.focus===n)||(m==='weak'&&wk.includes(n));
+    return `<button class="stop${on?' on':''}${S.badges.includes(n)?' badge':''}" data-n="${n}" aria-pressed="${on}"><span class="num">${n}</span><span><b>${esc(name)}</b><span class="small muted">${h&&h.c+h.w?a+'% right · '+lvlName[lv]:'Not started'}</span><span class="meter"><i style="width:${a}%"></i></span></span></button>`;
+  }).join('');
+  const lr=S.last;
+}
+
+function renderBook(){
+  const term=($('#search').value||'').toLowerCase().trim();
+  $('#book').innerHTML=CH.map(([n,name])=>{
+    const seen=new Set(),items=[];
+    QS.filter(q=>q.c===n).forEach(q=>{if(seen.has(q.k))return;seen.add(q.k);items.push(q)});
+    const hit=items.filter(q=>!term||(q.r+' '+q.y+' '+q.q+' '+q.a).toLowerCase().includes(term));
+    if(term&&!hit.length)return'';
+    return `<details class="chap"${term?' open':''}><summary><span class="num">${n}</span>${esc(name)}</summary><ul>${hit.map(q=>`<li><b><span class="rule">${esc(q.r)}</span></b><span>${esc(q.y)}</span></li>`).join('')}</ul><button class="btn go train" data-n="${n}">Drill this chapter</button></details>`;
+  }).join('')||'<p class="muted">Nothing matches that search.</p>';
+}
+
+function startRun(){
+  if(S.mode==='custom'&&!S.pick.length){$('#roadhint').textContent='Pick at least one stop first.';return}
+  S.run={ans:0,ok:0,pts:0,streak:0,best:0,t:[],fast:0};cur=null;save();
+  location.hash='play';
+}
+
+function route(){
+  const v=(location.hash||'#home').slice(1);
+  const view=['home','play','book'].includes(v)?v:'home';
+  ['home','play','book'].forEach(x=>{$('#v-'+x).hidden=x!==view;$('#t-'+x).classList.toggle('on',x===view)});
+  if(view==='home')renderHome();
+  if(view==='book')renderBook();
+  if(view==='play'){if(!S.run)S.run={ans:0,ok:0,pts:0,streak:0,best:0,t:[],fast:0};if(!cur||cur.done&&$('#next').hidden)nextQ();else strip()}
+}
+
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;save();renderHome()});
+$('#road').addEventListener('click',e=>{const b=e.target.closest('.stop');if(!b)return;const n=+b.dataset.n;
+  if(S.mode==='custom'){S.pick=S.pick.includes(n)?S.pick.filter(x=>x!==n):[...S.pick,n].sort((a,b)=>a-b)}
+  else{S.mode='focus';S.focus=n}save();renderHome()});
+$('#all').addEventListener('click',()=>{S.pick=CH.map(c=>c[0]);save();renderHome()});
+$('#none').addEventListener('click',()=>{S.pick=[];save();renderHome()});
+$('#start').addEventListener('click',startRun);
+$('#reset').addEventListener('click',()=>{$('#resetq').hidden=false});
+$('#reset3').addEventListener('click',()=>{$('#resetq').hidden=true});
+$('#reset2').addEventListener('click',()=>{const m=S.mode,p=S.pick;S=fresh();S.mode=m;S.pick=p;cur=null;save();$('#resetq').hidden=true;renderHome()});
+$('#opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.i)});
+$('#lost').addEventListener('click',lost);
+$('#next').addEventListener('click',()=>{nextQ();$('#qcard').scrollIntoView({block:'start',behavior:'smooth'})});
+$('#endrun').addEventListener('click',()=>{S.last=S.run;S.run=null;cur=null;save();location.hash='home'});
+$('#search').addEventListener('input',renderBook);
+$('#book').addEventListener('click',e=>{const b=e.target.closest('.train');if(!b)return;S.mode='focus';S.focus=+b.dataset.n;startRun()});
+document.addEventListener('keydown',e=>{
+  if($('#v-play').hidden||e.target.tagName==='INPUT')return;
+  const k=e.key.toLowerCase(),idx='abcd'.indexOf(k)>-1?'abcd'.indexOf(k):'1234'.indexOf(k);
+  if(cur&&!cur.done&&idx>-1&&idx<cur.opts.length){answer(idx);return}
+  if(e.key==='Enter'&&!$('#next').hidden&&document.activeElement.id!=='next'){e.preventDefault();$('#next').click()}
+});
+window.addEventListener('hashchange',route);
+
+window.claude?.hot?.snapshot?.(()=>S);
+const start=d=>{S=(d&&d.qs)?Object.assign(fresh(),d):(load()||fresh());route()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
